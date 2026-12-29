@@ -8,6 +8,7 @@ dependencies = [
     "astropy==6.1.7",
     "astroquery==0.4.10",
     "fink-utils==0.82.0",
+    "matplotlib==3.9.4",
     "numpy==1.26.4",
     "pandas==2.2.3",
     "pyarrow==17.0.0",

@@ -1,0 +1,203 @@
+{
+  "fink_filters_commit": "c49a4b57798eee0e8daa8f18921cc67ab0206b31",
+  "cases": [
+    {
+      "name": "real_afterglow_near_galaxy",
+      "origin": "real",
+      "change": "SDSS answers: galaxy 3.6 arcsec away",
+      "exact_condition_that_failed": "an SDSS object of a rejected type lies within 5 arcsec",
+      "before": {
+        "caught": true,
+        "fade_rate": 0.542,
+        "alert_reasons": [
+          [
+            "catalogue_match_not_allowed"
+          ],
+          [
+            "fewer_than_2_same_band_detections"
+          ],
+          []
+        ]
+      },
+      "after": {
+        "caught": false,
+        "fade_rate": 0.542,
+        "alert_reasons": [
+          [
+            "catalogue_match_not_allowed"
+          ],
+          [
+            "fewer_than_2_same_band_detections"
+          ],
+          [
+            "sdss_object_type_rejected"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "simulated_near_galaxy",
+      "origin": "simulated",
+      "change": "Galaxy 3 arcsec away",
+      "exact_condition_that_failed": "an SDSS object of a rejected type lies within 5 arcsec",
+      "before": {
+        "caught": true,
+        "fade_rate": 0.803,
+        "alert_reasons": [
+          [
+            "fewer_than_2_same_band_detections"
+          ],
+          [
+            "fewer_than_2_same_band_detections"
+          ],
+          []
+        ]
+      },
+      "after": {
+        "caught": false,
+        "fade_rate": 0.803,
+        "alert_reasons": [
+          [
+            "fewer_than_2_same_band_detections"
+          ],
+          [
+            "fewer_than_2_same_band_detections"
+          ],
+          [
+            "sdss_object_type_rejected"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "simulated_bright_neighbour",
+      "origin": "simulated",
+      "change": "Neighbour of magnitude 17",
+      "exact_condition_that_failed": "the measured fade is not above 0.3 mag/day",
+      "before": {
+        "caught": true,
+        "fade_rate": 0.803,
+        "alert_reasons": [
+          [
+            "fewer_than_2_same_band_detections"
+          ],
+          [
+            "fewer_than_2_same_band_detections"
+          ],
+          []
+        ]
+      },
+      "after": {
+        "caught": false,
+        "fade_rate": 0.133,
+        "alert_reasons": [
+          [
+            "fewer_than_2_same_band_detections"
+          ],
+          [
+            "fewer_than_2_same_band_detections"
+          ],
+          [
+            "fade_rate_0.3_mag_per_day_or_less"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "simulated_lost_reading",
+      "origin": "simulated",
+      "change": "One reading lost",
+      "exact_condition_that_failed": "no alert has two detections in its own band",
+      "before": {
+        "caught": true,
+        "fade_rate": 0.803,
+        "alert_reasons": [
+          [
+            "fewer_than_2_same_band_detections"
+          ],
+          [
+            "fewer_than_2_same_band_detections"
+          ],
+          []
+        ]
+      },
+      "after": {
+        "caught": false,
+        "fade_rate": null,
+        "alert_reasons": [
+          [
+            "fewer_than_2_same_band_detections"
+          ],
+          [
+            "fewer_than_2_same_band_detections"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "simulated_lost_night",
+      "origin": "simulated",
+      "change": "Second night lost",
+      "exact_condition_that_failed": "no alert has two detections in its own band",
+      "before": {
+        "caught": true,
+        "fade_rate": 0.803,
+        "alert_reasons": [
+          [
+            "fewer_than_2_same_band_detections"
+          ],
+          [
+            "fewer_than_2_same_band_detections"
+          ],
+          []
+        ]
+      },
+      "after": {
+        "caught": false,
+        "fade_rate": null,
+        "alert_reasons": [
+          [
+            "fewer_than_2_same_band_detections"
+          ],
+          [
+            "fewer_than_2_same_band_detections"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "simulated_larger_errors",
+      "origin": "simulated",
+      "change": "Errors 2 times larger (random draw 2)",
+      "exact_condition_that_failed": "the measured fade is not above 0.3 mag/day",
+      "before": {
+        "caught": true,
+        "fade_rate": 0.933,
+        "alert_reasons": [
+          [
+            "fewer_than_2_same_band_detections"
+          ],
+          [
+            "fewer_than_2_same_band_detections"
+          ],
+          []
+        ]
+      },
+      "after": {
+        "caught": false,
+        "fade_rate": 0.251,
+        "alert_reasons": [
+          [
+            "fewer_than_2_same_band_detections"
+          ],
+          [
+            "fewer_than_2_same_band_detections"
+          ],
+          [
+            "fade_rate_0.3_mag_per_day_or_less"
+          ]
+        ]
+      }
+    }
+  ]
+}

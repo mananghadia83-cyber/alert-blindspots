@@ -1,0 +1,387 @@
+{
+  "fink_filters_commit": "c49a4b57798eee0e8daa8f18921cc67ab0206b31",
+  "seed": 5,
+  "distance_range_mpc": [
+    20.0,
+    200.0
+  ],
+  "every_1_nights": {
+    "origin": "simulated",
+    "events": 4000,
+    "caught_undamaged": 588,
+    "caught_undamaged_by_distance": {
+      "20-60_mpc": {
+        "events": 113,
+        "caught": 113
+      },
+      "60-100_mpc": {
+        "events": 424,
+        "caught": 338
+      },
+      "100-140_mpc": {
+        "events": 851,
+        "caught": 137
+      },
+      "140-200_mpc": {
+        "events": 2612,
+        "caught": 0
+      }
+    },
+    "missed_after": {
+      "nights_lost_to_weather": {
+        "missed": 243,
+        "trials": 588,
+        "fraction": 0.413,
+        "sampling_range_95": [
+          0.374,
+          0.454
+        ],
+        "why": {
+          "later_detection_too_faint_to_send_an_alert": 78,
+          "too_little_data": 165
+        }
+      },
+      "readings_lost_to_camera_gaps": {
+        "missed": 89,
+        "trials": 588,
+        "fraction": 0.151,
+        "sampling_range_95": [
+          0.125,
+          0.183
+        ],
+        "why": {
+          "later_detection_too_faint_to_send_an_alert": 34,
+          "only_different_bands_available": 37,
+          "too_little_data": 18
+        }
+      },
+      "normal_brightness_errors": {
+        "missed": 3,
+        "trials": 588,
+        "fraction": 0.005,
+        "sampling_range_95": [
+          0.002,
+          0.015
+        ],
+        "why": {
+          "filter_rejected_usable_same_band_data": 3
+        }
+      },
+      "errors_of_a_poor_night": {
+        "missed": 13,
+        "trials": 588,
+        "fraction": 0.022,
+        "sampling_range_95": [
+          0.013,
+          0.037
+        ],
+        "why": {
+          "filter_rejected_usable_same_band_data": 13
+        }
+      },
+      "weather_gaps_and_normal_errors": {
+        "missed": 315,
+        "trials": 588,
+        "fraction": 0.536,
+        "sampling_range_95": [
+          0.495,
+          0.576
+        ],
+        "why": {
+          "filter_rejected_usable_same_band_data": 2,
+          "later_detection_too_faint_to_send_an_alert": 90,
+          "only_different_bands_available": 25,
+          "too_little_data": 198
+        }
+      },
+      "galaxy_within_5_arcsec_if_listed": {
+        "missed": 107,
+        "trials": 588,
+        "fraction": 0.182,
+        "sampling_range_95": [
+          0.153,
+          0.215
+        ]
+      },
+      "everything_together": {
+        "missed": 360,
+        "trials": 588,
+        "fraction": 0.612,
+        "sampling_range_95": [
+          0.572,
+          0.651
+        ]
+      }
+    },
+    "missed_beside_neighbour_of_magnitude": {
+      "15": {
+        "missed": 588,
+        "trials": 588,
+        "fraction": 1.0,
+        "sampling_range_95": [
+          0.994,
+          1.0
+        ]
+      },
+      "16": {
+        "missed": 581,
+        "trials": 588,
+        "fraction": 0.988,
+        "sampling_range_95": [
+          0.976,
+          0.994
+        ]
+      },
+      "17": {
+        "missed": 549,
+        "trials": 588,
+        "fraction": 0.934,
+        "sampling_range_95": [
+          0.911,
+          0.951
+        ]
+      },
+      "18": {
+        "missed": 419,
+        "trials": 588,
+        "fraction": 0.713,
+        "sampling_range_95": [
+          0.675,
+          0.748
+        ]
+      },
+      "19": {
+        "missed": 100,
+        "trials": 588,
+        "fraction": 0.17,
+        "sampling_range_95": [
+          0.142,
+          0.203
+        ]
+      },
+      "20": {
+        "missed": 2,
+        "trials": 588,
+        "fraction": 0.003,
+        "sampling_range_95": [
+          0.001,
+          0.012
+        ]
+      },
+      "21": {
+        "missed": 0,
+        "trials": 588,
+        "fraction": 0.0,
+        "sampling_range_95": [
+          0.0,
+          0.006
+        ]
+      },
+      "22": {
+        "missed": 0,
+        "trials": 588,
+        "fraction": 0.0,
+        "sampling_range_95": [
+          0.0,
+          0.006
+        ]
+      },
+      "23": {
+        "missed": 0,
+        "trials": 588,
+        "fraction": 0.0,
+        "sampling_range_95": [
+          0.0,
+          0.006
+        ]
+      }
+    }
+  },
+  "every_2_nights": {
+    "origin": "simulated",
+    "events": 4000,
+    "caught_undamaged": 121,
+    "caught_undamaged_by_distance": {
+      "20-60_mpc": {
+        "events": 112,
+        "caught": 88
+      },
+      "60-100_mpc": {
+        "events": 402,
+        "caught": 33
+      },
+      "100-140_mpc": {
+        "events": 868,
+        "caught": 0
+      },
+      "140-200_mpc": {
+        "events": 2618,
+        "caught": 0
+      }
+    },
+    "missed_after": {
+      "nights_lost_to_weather": {
+        "missed": 50,
+        "trials": 121,
+        "fraction": 0.413,
+        "sampling_range_95": [
+          0.329,
+          0.502
+        ],
+        "why": {
+          "later_detection_too_faint_to_send_an_alert": 9,
+          "too_little_data": 41
+        }
+      },
+      "readings_lost_to_camera_gaps": {
+        "missed": 22,
+        "trials": 121,
+        "fraction": 0.182,
+        "sampling_range_95": [
+          0.123,
+          0.26
+        ],
+        "why": {
+          "later_detection_too_faint_to_send_an_alert": 4,
+          "only_different_bands_available": 12,
+          "too_little_data": 6
+        }
+      },
+      "normal_brightness_errors": {
+        "missed": 0,
+        "trials": 121,
+        "fraction": 0.0,
+        "sampling_range_95": [
+          0.0,
+          0.031
+        ],
+        "why": {}
+      },
+      "errors_of_a_poor_night": {
+        "missed": 0,
+        "trials": 121,
+        "fraction": 0.0,
+        "sampling_range_95": [
+          0.0,
+          0.031
+        ],
+        "why": {}
+      },
+      "weather_gaps_and_normal_errors": {
+        "missed": 72,
+        "trials": 121,
+        "fraction": 0.595,
+        "sampling_range_95": [
+          0.506,
+          0.678
+        ],
+        "why": {
+          "later_detection_too_faint_to_send_an_alert": 14,
+          "only_different_bands_available": 5,
+          "too_little_data": 53
+        }
+      },
+      "galaxy_within_5_arcsec_if_listed": {
+        "missed": 14,
+        "trials": 121,
+        "fraction": 0.116,
+        "sampling_range_95": [
+          0.07,
+          0.185
+        ]
+      },
+      "everything_together": {
+        "missed": 81,
+        "trials": 121,
+        "fraction": 0.669,
+        "sampling_range_95": [
+          0.582,
+          0.747
+        ]
+      }
+    },
+    "missed_beside_neighbour_of_magnitude": {
+      "15": {
+        "missed": 121,
+        "trials": 121,
+        "fraction": 1.0,
+        "sampling_range_95": [
+          0.969,
+          1.0
+        ]
+      },
+      "16": {
+        "missed": 121,
+        "trials": 121,
+        "fraction": 1.0,
+        "sampling_range_95": [
+          0.969,
+          1.0
+        ]
+      },
+      "17": {
+        "missed": 113,
+        "trials": 121,
+        "fraction": 0.934,
+        "sampling_range_95": [
+          0.875,
+          0.966
+        ]
+      },
+      "18": {
+        "missed": 93,
+        "trials": 121,
+        "fraction": 0.769,
+        "sampling_range_95": [
+          0.686,
+          0.835
+        ]
+      },
+      "19": {
+        "missed": 12,
+        "trials": 121,
+        "fraction": 0.099,
+        "sampling_range_95": [
+          0.058,
+          0.165
+        ]
+      },
+      "20": {
+        "missed": 0,
+        "trials": 121,
+        "fraction": 0.0,
+        "sampling_range_95": [
+          0.0,
+          0.031
+        ]
+      },
+      "21": {
+        "missed": 0,
+        "trials": 121,
+        "fraction": 0.0,
+        "sampling_range_95": [
+          0.0,
+          0.031
+        ]
+      },
+      "22": {
+        "missed": 0,
+        "trials": 121,
+        "fraction": 0.0,
+        "sampling_range_95": [
+          0.0,
+          0.031
+        ]
+      },
+      "23": {
+        "missed": 0,
+        "trials": 121,
+        "fraction": 0.0,
+        "sampling_range_95": [
+          0.0,
+          0.031
+        ]
+      }
+    }
+  }
+}
