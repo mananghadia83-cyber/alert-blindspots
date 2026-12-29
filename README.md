@@ -4,7 +4,7 @@ Telescopes such as ZTF send out an "alert" whenever something in the sky changes
 
 The first target is the rate-based kilonova filter from [fink-filters](https://github.com/astrolabsoftware/fink-filters) (Apache 2.0). We run Fink's original code at commit `c49a4b57798eee0e8daa8f18921cc67ab0206b31` and never edit it.
 
-**Status:** milestone 1 of 5 is done (baseline). No damage has been tested yet, so there is no blind spot to report.
+**Status:** milestones 1 and 2 of 5 are done (baseline, known events). No damage has been tested yet.
 
 ## Run it
 
@@ -20,6 +20,10 @@ uv sync
 
 ```bash
 uv run alert-blindspots baseline
+```
+
+```bash
+uv run alert-blindspots known-events
 ```
 
 ```bash
@@ -40,15 +44,40 @@ The environment is locked for Apple Silicon Macs and x86-64 Linux. So far it has
 
 ## Results so far
 
+### Milestone 1: Fink's test data
+
 Data: the 329 **real** ZTF alerts (213 objects) that Fink ships in `datatest/regular`.
 
 - **0 of 329 pass**, the same as the count in Fink's own test, which we also run.
 - 323 fail at least one basic cut. The most common are: first detected 5 or more days ago (315), 20 or more prior detections (295), and a catalogue match that is not allowed (291). One alert can fail several.
 - 6 reach the light-curve check. 5 have fewer than two same-band detections. 1 has two, but they span 0.5 days or less.
 
-Because nothing passes, this data cannot show that the filter works on a real event. We only show that it accepts a made-up (**synthetic**) fading event. A known event is the job of milestone 2.
+Because nothing passes, this data cannot show that the filter works on a real event. Full numbers: [results/baseline.json](results/baseline.json).
 
-Full numbers: [results/baseline.json](results/baseline.json).
+### Milestone 2: known events
+
+| Event | Label | SDSS answer | Result |
+|---|---|---|---|
+| ZTF21aagwbjr, a confirmed gamma-ray burst afterglow (not a kilonova) | real | saved real answer: galaxies within 5 arcsec | **missed** at the SDSS step |
+| Same event | real | pretend SDSS is down | caught on its third alert, fading 0.54 mag/day |
+| AT2017gfo resampled to a two-night ZTF-like schedule | simulated | saved real answer: nothing there | **caught** |
+
+**The SDSS step rejects galaxies.** The filter's comment reads SDSS code 2 as "galaxy" and removes codes 1, 3, 4 and 6. SDSS returned code 3, which its photometric catalogue defines as galaxy. A synthetic fading event passes on empty sky and is rejected when placed on a confirmed SDSS galaxy. This looks unintended, but Fink has not confirmed that, and we have not measured how many real events it affects.
+
+**The visit schedule matters.** With 20 different start times each, the simulated kilonova is caught 20/20 times when visited every night, 20/20 every two nights and 8/20 every three nights.
+
+**A bright neighbour hides the fade.** The filter adds the light of the nearest reference source. On the two-night schedule the simulated kilonova is caught 20/20 times with a magnitude 20 neighbour, 15/20 at 19, 9/20 at 18, and 0/20 at 17 or brighter. This may be a deliberate choice.
+
+Full numbers: [results/known_events.json](results/known_events.json). Limits of the simulation: [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
+
+## Data sources
+
+- AT2017gfo: Table 3 of Villar et al. 2017, ApJL 851, L21 ([arXiv:1710.11576](https://arxiv.org/abs/1710.11576)). The authors ask users to cite the original papers too; each row names its source.
+- ZTF21aagwbjr alerts: Fink API. Its classification: Andreoni et al. 2021, ApJ 918, 63 ([arXiv:2104.06352](https://arxiv.org/abs/2104.06352)).
+- ZTF depth: Bellm et al. 2019 ([arXiv:1902.01932](https://arxiv.org/abs/1902.01932)).
+- Nearby objects: SDSS DR17.
+
+The small saved copies are in `data/`. `uv run python scripts/fetch_known_event_data.py` fetches them again; it needs `pdftotext` (on a Mac: `brew install poppler`).
 
 ## Read more
 

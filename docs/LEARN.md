@@ -35,3 +35,29 @@ A broken filter that always says no would also give 0. That is why we also need 
 
 ## Pinning
 Fixing the exact version of code and libraries, so the same command gives the same answer later. Example: `FINK_FILTERS_COMMIT` and `uv.lock`.
+
+# Milestone 2
+
+## Gamma-ray burst afterglow
+Light left behind by a very energetic explosion. Like a kilonova it fades within days, so it is a fair real test of a "fast fading" filter. Example: ZTF21aagwbjr. It is not a kilonova.
+
+## AT2017gfo
+The best-observed kilonova, seen in August 2017 after gravitational waves arrived from two merging neutron stars. ZTF was not running yet, so we ask "what would ZTF have seen?". That makes our version simulated, even though the brightness values are real.
+
+## Cadence
+How often a telescope returns to the same place. Example: with visits every three nights, our simulated kilonova is caught at only 8 of 20 start times.
+
+## 5 sigma
+The signal is five times larger than the noise. ZTF sends an alert at about this level. A fainter object is less certain, so its error bar is bigger.
+
+## Upper limit
+"We looked and saw nothing brighter than this." It is not a measurement, so it must not be used as one.
+
+## Reference source and dilution
+The filter adds the light of the nearest object in the old image. Adding a constant bright light makes a change look smaller. Example: switching off a candle is obvious in a dark room and barely visible next to a floodlight.
+
+## SDSS
+A large catalogue of stars and galaxies. The filter uses it to reject events sitting on known stars. A number like 3 means nothing without knowing which list it comes from: in one SDSS list 3 is a galaxy, but the filter's comment uses another list.
+
+## Control
+A comparison that differs in one way only. Example: the same synthetic event passes on empty sky and fails on a galaxy, so the position is what made the difference.

@@ -32,3 +32,46 @@ Fink joins past and current measurements with a Spark helper, `concat_col`. We d
 
 ## Fink's own test
 Fink's test launcher needs extra files from a full Spark install. We run the same test text from the filter file with our own Spark session. Fink's real production versions may differ from ours.
+
+# Milestone 2: known events
+
+## What "caught" means
+An event is a series of alerts. It is caught if at least one alert passes, and missed if none does.
+
+## Real event: ZTF21aagwbjr
+Fink's API gives 3 public alerts plus the non-detections before them. For each alert we rebuild the history from the previous 30 days.
+
+- The first alert already says 4 prior detections, so ZTF had data that is not public. Our history has only the public points and may differ from what other users saw.
+- `jdstarthist` and `ndethist` are kept exactly as ZTF sent them.
+- The first alert's catalogue label is `gammaBurst`, which is not on the filter's allowed list. It would fail anyway, having one detection.
+
+## SDSS answers
+`data/sdss_responses.json` holds real answers saved from the same `astroquery` call the filter makes. A position that was never saved raises an error instead of quietly passing. We also ran the real afterglow against live SDSS once, with the same outcome.
+
+SDSS lists four entries for the galaxy near ZTF21aagwbjr, about 3.6 arcsec away and magnitude 22. They look like repeat observations of one object. We do not claim it is the host galaxy.
+
+SDSS has two numbering schemes. Its photometric catalogue uses 3 for galaxy and 6 for star. The filter's comment describes a different list, where 2 is galaxy. The query returns the photometric one.
+
+## Simulated event: AT2017gfo
+1. Take the g and r rows of Villar et al. 2017, Table 3. Keep detections the authors marked `*` only, which drops upper limits and flagged outliers.
+2. Use the phase column (days since merger), because one SkyMapper row has an MJD that disagrees with its phase by one day.
+3. Many telescopes measured the same moment and disagree slightly. Points less than 0.1 day apart are grouped and replaced by their median.
+4. Draw straight lines between groups. Never go beyond the published times, so the simulation starts 0.485 days after the merger.
+5. Visit in g then r, 0.0386 days apart, the median spacing in the real ZTF21aagwbjr history.
+6. Error bars follow from ZTF's typical depth: 20.8 in g and 20.6 in r at 5 sigma. Compared with the three real measurements they agree within 30%.
+7. A point at 5 sigma sends an alert. A point at 3 to 5 sigma only appears in the history.
+
+Assumed, not measured: `drb` 0.99, `classtar` 0.9, catalogue label "Unknown". The default neighbour brightness (22.8 in g, 21.8 in r) is copied from ZTF21aagwbjr, because no ZTF value was found for AT2017gfo's position.
+
+Limits:
+- AT2017gfo is unusually close (about 40 Mpc). Most kilonovae would be much fainter.
+- Its galaxy is bright, so the default faint neighbour is optimistic.
+- No random noise is added yet. Milestone 3 does that as a type of damage.
+- Small differences between telescope filters are ignored.
+- The start times are an even grid, not random draws.
+
+## Why three nights often fails
+By the second visit the simulated kilonova is often too faint for ZTF. That is a limit of the telescope and schedule, not of the filter's logic.
+
+## Hidden warning
+Fitting a line through two points gives no uncertainty, so SciPy warns each time. The filter never uses that uncertainty to decide. The command line hides this one warning.

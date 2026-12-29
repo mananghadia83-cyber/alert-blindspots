@@ -3,7 +3,7 @@
 Goal: find the smallest realistic data problem that makes an astronomical alert filter miss an event it would otherwise catch. The owner is a CS undergrad new to astronomy who must be able to defend every result. Explain in plain English.
 
 ## Status
-Milestone 1 (baseline) done. Next: milestone 2 (known event). See PROGRESS.md.
+Milestones 1 and 2 done. Next: milestone 3 (damage), then stop for go/no-go. See PROGRESS.md.
 
 ## Target
 `perform_classification` in `fink_filters/ztf/livestream/filter_rate_based_kn_candidates/filter.py`, at the commit in `FINK_FILTERS_COMMIT`. Do not start with `filter_kn_candidates`: its precomputed ML score would have to be recalculated after every change.
@@ -23,6 +23,7 @@ Milestone 1 (baseline) done. Next: milestone 2 (known event). See PROGRESS.md.
 - "Missed" means no alert from the event passes, not just one alert failing.
 - Save SDSS responses so tests are repeatable.
 - Report reference-light dilution and the SDSS type codes separately from data damage. Vary the reference brightness in milestone 2.
+- The filter's SDSS step rejects the real afterglow, so damage tests on it use `UnreachableSdss` and must say so. The simulated kilonova uses the saved SDSS answer.
 
 ## Milestones
 1. Baseline: run the unmodified filter on Fink's test data, match its tests, report why alerts fail.
@@ -42,4 +43,4 @@ After each milestone, summarise in plain English and ask the owner 3 questions t
 CLAUDE.md (rules and status), PROGRESS.md (date, done, found, failed, next), docs/LEARN.md (new ideas with an example), README.md (only reproducible results).
 
 ## Commands
-`uv sync`, `./scripts/download_fink_filters.sh`, `uv run alert-blindspots baseline`, `uv run pytest`. Spark tests need Java 17 through JAVA_HOME.
+`uv sync`, `./scripts/download_fink_filters.sh`, `uv run alert-blindspots baseline`, `uv run alert-blindspots known-events`, `uv run pytest`. Spark tests need Java 17 through JAVA_HOME.

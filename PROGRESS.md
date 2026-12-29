@@ -21,3 +21,21 @@
 - Not run on a Mac yet.
 
 **Next:** milestone 2. Rebuild ZTF21aagwbjr as a reproducible real event, trace AT2017gfo photometry to its original publication, and decide what reference brightness to use.
+
+## 2026-12-29: milestone 2, known events
+**Done:** rebuilt the real afterglow ZTF21aagwbjr, simulated AT2017gfo from Villar et al. 2017, saved real SDSS answers, added a "caught" check for whole events.
+
+**Correction:** planning said the filter catches ZTF21aagwbjr. That probe used a stand-in SDSS that found nothing. With real SDSS answers the filter misses it.
+
+**Found:**
+- ZTF21aagwbjr meets every light-curve condition on its third alert (0.54 mag/day) but is rejected because SDSS lists galaxies within 5 arcsec. With SDSS unreachable it is caught.
+- A synthetic event passes on empty sky and is rejected on a confirmed SDSS galaxy. This makes the SDSS finding reproducible.
+- Simulated AT2017gfo is caught 20/20 times at one-night and two-night cadence, 8/20 at three nights.
+- With a neighbour of magnitude 17 or brighter it is caught 0/20 times on the two-night schedule.
+
+**Failed or limited:**
+- CDS had no page at the addresses tried for the Villar table, so it is read from the arXiv PDF.
+- No ZTF neighbour brightness was found for AT2017gfo's position.
+- How often the SDSS step rejects real events is not measured.
+
+**Next:** milestone 3, one type of damage at a time, starting with whole nights. Each needs a source for its size. The real ZTF21aagwbjr history contains a 16-day gap in visits, a useful precedent. Because SDSS rejects the real event, its damage tests must use the "SDSS unreachable" condition and say so.
