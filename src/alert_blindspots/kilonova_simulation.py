@@ -36,8 +36,8 @@ class Schedule:
     def visits(self):
         nights = np.arange(self.first_visit_day, self.last_day, self.cadence_days)
         return [
-            (night + offset, band)
-            for night in nights
+            (index, night + offset, band)
+            for index, night in enumerate(nights)
             for band, offset in (("g", 0.0), ("r", self.band_separation_days))
         ]
 
@@ -71,14 +71,15 @@ def signal_to_noise(magnitude, band):
     return ALERT_SIGNAL_TO_NOISE * 10 ** (0.4 * (LIMITING_MAGNITUDES[band] - magnitude))
 
 
-def observe(schedule, reference):
+def observe(schedule, reference=ReferenceSource(), fainter_by=0.0):
     observations = []
-    for day, band in schedule.visits():
-        magnitude = published_magnitude(day, band)
+    for night, day, band in schedule.visits():
+        magnitude = published_magnitude(day, band) + fainter_by
         strength = signal_to_noise(magnitude, band)
         detected = strength >= HISTORY_SIGNAL_TO_NOISE
         observations.append(
             {
+                "night": night,
                 "jd": MERGER_JD + day,
                 "fid": BAND_CODES[band],
                 "magpsf": magnitude if detected else np.nan,
@@ -110,11 +111,16 @@ def build_alert(name, history):
     return {**alert, **{f"c{column}c": history[column].to_numpy() for column in columns}}
 
 
-def simulate_kilonova(schedule, reference=ReferenceSource()):
-    observations = observe(schedule, reference)
+def assemble_kilonova(observations, history_delay_days=0.0):
     name = "simulated-AT2017gfo"
-    alerts = [
-        build_alert(name, observations.iloc[: index + 1])
-        for index in np.flatnonzero(observations["sends_alert"])
-    ]
+    alerts = []
+    for index in np.flatnonzero(observations["sends_alert"]):
+        current = observations.iloc[[index]]
+        earlier = observations.iloc[:index]
+        arrived = earlier["jd"] <= current["jd"].iloc[0] - history_delay_days
+        alerts.append(build_alert(name, pd.concat([earlier[arrived], current])))
     return Event(name, Origin.SIMULATED, tuple(alerts))
+
+
+def simulate_kilonova(schedule, reference=ReferenceSource(), fainter_by=0.0):
+    return assemble_kilonova(observe(schedule, reference, fainter_by))
