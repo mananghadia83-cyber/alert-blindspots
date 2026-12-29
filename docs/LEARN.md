@@ -84,3 +84,26 @@ A starting number that makes "random" choices repeat exactly. Example: anyone ru
 
 ## Fail-open
 When a check breaks, a system can say yes or no by default. The filter says yes if SDSS is down. That avoids losing events but lets stars through.
+
+# Milestone 4
+
+## Smallest change (counterfactual)
+"What is the least that would have to be different for the answer to change?" Example: for 27 of our 66 simulated events, losing one particular reading is enough.
+
+## Brute force
+Trying every possibility. Slow but hard to get wrong, so it is a good check on a clever method. Example: 10 readings have 1,024 combinations.
+
+## Bisection
+Finding a switching point by halving. Example: caught with a magnitude 23 neighbour, missed at 12, so try 17.5, and so on. It needs a single switching point, which is why we also check a grid.
+
+## Arcsecond
+A tiny angle: 1/3600 of a degree. The same angle covers more real distance farther away. Example: 5 arcsec is about 1 kpc at 40 Mpc but about 5 kpc at 200 Mpc. So distant events look closer to their galaxies and are rejected more often.
+
+## Mpc and kpc
+Distances. 1 kpc is about 3,260 light years. 1 Mpc is 1,000 kpc. AT2017gfo was about 40 Mpc away.
+
+## Short gamma-ray burst
+A flash of gamma rays lasting under about two seconds, usually from merging neutron stars. Kilonovae come from the same mergers, so these bursts show where kilonovae should appear.
+
+## Small samples
+1 of 7 is 14%, but one more or fewer event would change it a lot. We report the count, not a rate.

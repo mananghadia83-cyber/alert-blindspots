@@ -41,3 +41,8 @@ Both concern events near galaxies, which is where kilonovae are expected.
 1. Search for the smallest change that flips caught to missed, over: distance to a listed galaxy, neighbour brightness, and removed readings. Check against brute force.
 2. Control: an event on empty sky with a faint neighbour and nightly visits, which one removed reading should not flip. Here 0 of 192 did.
 3. Before that, measure the SDSS effect on real confirmed transients instead of random sky.
+
+## Decision and follow-up
+The owner chose to refocus milestone 4 on galaxies and neighbour light.
+
+The first check weakened the case a little. Among 7 real extragalactic fast transients with SDSS coverage, only 1 is lost purely because of the galaxy code. The problem is real, but 7 events cannot give a reliable rate.

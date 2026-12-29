@@ -107,3 +107,37 @@ We look at what was left, in this order:
 400 random positions, seed 0, right ascension 130 to 230 and declination 5 to 55, which lies in the main SDSS area. One SQL query covers 40 positions, with pauses, because SDSS blocks rapid requests. For ZTF21aagwbjr this query and the filter's own call both returned four entries of type 3.
 
 SDSS's refusal arrived as an error the filter catches and treats as "nothing nearby". So the filter could skip its star check if it asked too fast. We have not seen that happen in Fink's live system.
+
+# Milestone 4: smallest change
+
+## Why three separate answers
+A lost reading, a brighter neighbour and a nearby galaxy have no common unit. Adding them into one score would need made-up weights. We report the smallest amount of each, plus how the neighbour limit moves when readings are also lost.
+
+## Lost readings: the shortcut
+Trying every combination grows very fast. The shortcut:
+1. Find an alert that passes.
+2. To stop it, at least one of its same-band points (or the alert itself) must go. Removing anything else only makes the event look younger or lowers its detection count, and both make passing easier.
+3. Try each of those points, then repeat on what is left.
+4. Allow 0 losses, then 1, then 2. The first success is the smallest.
+
+Brute force instead tries every combination through a separate path. Several answers can tie, so the test asks whether ours is one of them. Events with more than 10 detections are too large to check.
+
+## Neighbour brightness
+We set the same neighbour magnitude in both bands and halve the interval until it is 0.05 magnitudes wide. That only works if there is a single switching point, so we also test every 0.25 magnitudes from 12 to 23. All 66 events agree.
+
+In the results, the neighbour limit with 1 or 2 lost readings covers only events that survive those losses. Do not compare its median with the 0-loss median: the fragile events have dropped out.
+
+## Distance to a galaxy
+A stand-in SDSS holds one object, and we move the event away from it. The switch is at 5 arcsec because the filter asks for that radius. This confirms the behaviour rather than discovering it. The 0.1 arcsec grid gives 4.9, one step inside, because of rounding at exactly 5.
+
+## Real transients
+We use Table 2 of the ZTFReST paper because its classifications are published. Fink's own labels were tried first, but the returned rows had no confirmation we could check. We leave out 3 novae (inside nearby galaxies) and 1 of unknown type. "Covered by SDSS" means at least one SDSS object within 1 arcmin, which is a rough test.
+
+These transients were found by a similar pipeline, so they are not a fair sample of all fast transients.
+
+## Merger offsets
+Fong et al. 2022 list 83 bursts with a distance from their galaxy's centre in kpc. Our copy gives the paper's median, 7.92 kpc. At each distance we count bursts closer than the length that 5 arcsec covers.
+
+- It only counts the centre. Large nearby galaxies can have several SDSS entries, and unrelated galaxies add to it, so the real rate could be higher.
+- It assumes the galaxy is in SDSS, which covers only part of the sky, so over the whole sky it is lower.
+- Some offsets are uncertain by several kpc.

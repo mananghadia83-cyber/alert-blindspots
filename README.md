@@ -4,7 +4,7 @@ Telescopes such as ZTF send out an "alert" whenever something in the sky changes
 
 The first target is the rate-based kilonova filter from [fink-filters](https://github.com/astrolabsoftware/fink-filters) (Apache 2.0). We run Fink's original code at commit `c49a4b57798eee0e8daa8f18921cc67ab0206b31` and never edit it.
 
-**Status:** milestones 1 to 3 of 5 are done. Paused for a [go/no-go decision](docs/GO_NO_GO.md).
+**Status:** milestones 1 to 4 of 5 are done. After a [go/no-go review](docs/GO_NO_GO.md), milestone 4 was refocused on events near galaxies.
 
 ## Run it
 
@@ -31,8 +31,14 @@ uv run alert-blindspots damage
 ```
 
 ```bash
+uv run alert-blindspots search
+```
+
+```bash
 uv run pytest
 ```
+
+The damage and search reports each take a minute or two, and so do the tests that repeat them.
 
 Two tests use Spark and need Java 17. With another Java version they are skipped and pytest says so. On a Mac with Homebrew:
 
@@ -90,9 +96,30 @@ These totals depend on the mix of schedules we chose, so they are not real-world
 
 When a night is lost, the filter is not at fault: in every miss the remaining data was missing or too faint to send an alert. When a single reading is lost, half of the misses (27 of 54) still had two alerts more than 0.5 day apart, but in different bands.
 
-**The galaxy problem is not rare.** Of 400 random positions in the SDSS area, 38 (9.5%) have a listed galaxy within 5 arcsec, which is enough for the filter to reject an event there.
+**Galaxies are common.** Of 400 random positions in the SDSS area, 38 (9.5%) have a listed galaxy within 5 arcsec, which is enough for the filter to reject an event there.
 
 Full numbers: [results/damage.json](results/damage.json). What we make of them: [docs/GO_NO_GO.md](docs/GO_NO_GO.md).
+
+### Milestone 4: the smallest change that flips an event
+
+66 **simulated** kilonova events that the filter catches when undamaged. Each row changes one thing.
+
+| Change | Smallest amount that flips caught to missed |
+|---|---|
+| A listed galaxy or star nearby | Within 5 arcsec. No other change needed |
+| Brighter neighbour | Median magnitude 16.7 to 18.2 depending on schedule and distance |
+| Lost readings | 1 reading for 27 events, 2 for 17, 3 or more for 22 |
+
+Lost readings were checked against brute force: the same size in 65 of 65 events small enough to check (1 was too large). The neighbour limits agree with a full grid in 66 of 66.
+
+Controls that should not flip, and did not: a neighbour with SDSS code 2, a galaxy just beyond 5 arcsec, and a nightly-visited event losing any one, two or three readings.
+
+**How often do real events hit the galaxy problem?** The evidence is small:
+
+- Of 9 classified extragalactic fast transients in the ZTFReST paper (**real**), 7 have SDSS coverage. The SDSS step rejects 2. One of those also has a listed star nearby, so only 1 (ZTF21aagwbjr) is lost purely to the galaxy code.
+- Short gamma-ray bursts come from the same kind of merger as kilonovae. Using the **real** offsets of 83 bursts, 7% would fall within 5 arcsec of their galaxy's centre at 40 Mpc, 22% at 100 Mpc and 36% at 200 Mpc.
+
+Full numbers: [results/search.json](results/search.json).
 
 ## Data sources
 
@@ -100,9 +127,10 @@ Full numbers: [results/damage.json](results/damage.json). What we make of them: 
 - ZTF21aagwbjr alerts: Fink API. Its classification: Andreoni et al. 2021, ApJ 918, 63 ([arXiv:2104.06352](https://arxiv.org/abs/2104.06352)).
 - ZTF depth and camera gaps: Bellm et al. 2019 ([arXiv:1902.01932](https://arxiv.org/abs/1902.01932)).
 - Good-weather nights and alert delays: Masci et al. 2019 ([arXiv:1902.01872](https://arxiv.org/abs/1902.01872)).
+- Merger offsets: Table 4 of Fong et al. 2022, ApJ 940, 56 ([arXiv:2206.01763](https://arxiv.org/abs/2206.01763)).
 - Nearby objects: SDSS DR17.
 
-The small saved copies are in `data/`. `uv run python scripts/fetch_known_event_data.py` fetches them again; it needs `pdftotext` (on a Mac: `brew install poppler`).
+The small saved copies are in `data/`. The `scripts/fetch_*.py` files fetch them again with `uv run python`; they need `pdftotext` (on a Mac: `brew install poppler`).
 
 ## Read more
 

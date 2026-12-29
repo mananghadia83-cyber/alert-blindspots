@@ -54,3 +54,22 @@
 - Parallel SDSS requests were blocked. Replaced by slower combined queries.
 
 **Next:** STOP. The owner decides on docs/GO_NO_GO.md before milestone 4.
+
+## 2026-12-29: milestone 4, smallest change (refocused)
+**Decision:** the owner approved refocusing on galaxies and neighbour light.
+
+**Done:** exact search for the fewest lost readings, brute-force check, neighbour brightness limits, distance to a listed object, controls, real transients and merger offsets.
+
+**Found:**
+- One lost reading flips 27 of 66 simulated events. Brute force agrees in 65 of 65 checked.
+- A neighbour of median magnitude 16.7 to 18.2 flips an event with nothing else changed.
+- A listed galaxy within 5 arcsec flips it. A code 2 object does not.
+- Real transients: 2 of 7 covered by SDSS are rejected, 1 purely because of the galaxy code.
+- 36% of mergers at 200 Mpc would fall within 5 arcsec of their galaxy's centre, 7% at 40 Mpc.
+
+**Failed or limited:**
+- Fink's class search did not give confirmation we could check, so it was not used.
+- The CDS file server returned errors, so tables are read from arXiv PDFs.
+- 7 real events are too few for a rate.
+
+**Next:** milestone 5, the report: before-and-after light curves, exact failed conditions, how often across many simulated events, limitations.
