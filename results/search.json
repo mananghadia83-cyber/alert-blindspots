@@ -1,0 +1,218 @@
+{
+  "fink_filters_commit": "c49a4b57798eee0e8daa8f18921cc67ab0206b31",
+  "simulated_kilonova": {
+    "as_observed": {
+      "every_1_nights": {
+        "origin": "simulated",
+        "events": 20,
+        "caught_undamaged": 20,
+        "fewest_lost_readings_that_flip": {
+          "4": 2,
+          "5": 14,
+          "6": 4
+        },
+        "brute_force": {
+          "agrees": 19,
+          "disagrees": 0,
+          "too_large_to_check": 1
+        },
+        "neighbour_limit_agrees_with_grid": 20,
+        "faintest_neighbour_that_flips_with_lost_readings": {
+          "0": {
+            "already_missed_with_faintest_neighbour": 0,
+            "median": 16.71,
+            "range": [
+              16.43,
+              17.41
+            ]
+          },
+          "1": {
+            "already_missed_with_faintest_neighbour": 0,
+            "median": 17.13,
+            "range": [
+              16.68,
+              17.67
+            ]
+          },
+          "2": {
+            "already_missed_with_faintest_neighbour": 0,
+            "median": 18.29,
+            "range": [
+              17.46,
+              19.3
+            ]
+          }
+        },
+        "median_neighbour_minus_peak_magnitude": -0.77
+      },
+      "every_2_nights": {
+        "origin": "simulated",
+        "events": 20,
+        "caught_undamaged": 20,
+        "fewest_lost_readings_that_flip": {
+          "1": 11,
+          "2": 7,
+          "3": 2
+        },
+        "brute_force": {
+          "agrees": 20,
+          "disagrees": 0,
+          "too_large_to_check": 0
+        },
+        "neighbour_limit_agrees_with_grid": 20,
+        "faintest_neighbour_that_flips_with_lost_readings": {
+          "0": {
+            "already_missed_with_faintest_neighbour": 0,
+            "median": 18.1,
+            "range": [
+              17.16,
+              19.56
+            ]
+          },
+          "1": {
+            "already_missed_with_faintest_neighbour": 11,
+            "median": 17.46,
+            "range": [
+              17.24,
+              18.06
+            ]
+          },
+          "2": {
+            "already_missed_with_faintest_neighbour": 18,
+            "median": 19.65,
+            "range": [
+              19.65,
+              19.65
+            ]
+          }
+        },
+        "median_neighbour_minus_peak_magnitude": 0.1
+      },
+      "every_3_nights": {
+        "origin": "simulated",
+        "events": 20,
+        "caught_undamaged": 8,
+        "fewest_lost_readings_that_flip": {
+          "1": 8
+        },
+        "brute_force": {
+          "agrees": 8,
+          "disagrees": 0,
+          "too_large_to_check": 0
+        },
+        "neighbour_limit_agrees_with_grid": 8,
+        "faintest_neighbour_that_flips_with_lost_readings": {
+          "0": {
+            "already_missed_with_faintest_neighbour": 0,
+            "median": 18.08,
+            "range": [
+              17.8,
+              18.66
+            ]
+          },
+          "1": {
+            "already_missed_with_faintest_neighbour": 8,
+            "median": null,
+            "range": null
+          },
+          "2": {
+            "already_missed_with_faintest_neighbour": 8,
+            "median": null,
+            "range": null
+          }
+        },
+        "median_neighbour_minus_peak_magnitude": 0.55
+      }
+    },
+    "twice_as_far": {
+      "every_1_nights": {
+        "origin": "simulated",
+        "events": 20,
+        "caught_undamaged": 18,
+        "fewest_lost_readings_that_flip": {
+          "1": 8,
+          "2": 10
+        },
+        "brute_force": {
+          "agrees": 18,
+          "disagrees": 0,
+          "too_large_to_check": 0
+        },
+        "neighbour_limit_agrees_with_grid": 18,
+        "faintest_neighbour_that_flips_with_lost_readings": {
+          "0": {
+            "already_missed_with_faintest_neighbour": 0,
+            "median": 18.21,
+            "range": [
+              17.93,
+              18.88
+            ]
+          },
+          "1": {
+            "already_missed_with_faintest_neighbour": 8,
+            "median": 18.4,
+            "range": [
+              18.19,
+              18.96
+            ]
+          },
+          "2": {
+            "already_missed_with_faintest_neighbour": 18,
+            "median": null,
+            "range": null
+          }
+        },
+        "median_neighbour_minus_peak_magnitude": -0.67
+      },
+      "every_2_nights": {
+        "origin": "simulated",
+        "events": 20,
+        "caught_undamaged": 0
+      },
+      "every_3_nights": {
+        "origin": "simulated",
+        "events": 20,
+        "caught_undamaged": 0
+      }
+    }
+  },
+  "distance_to_a_listed_object": {
+    "event_origin": "simulated",
+    "neighbour_origin": "synthetic",
+    "galaxy_code_3": {
+      "largest_flipping_separation_arcsec": 5.0,
+      "same_from_brute_force_grid": 4.9
+    },
+    "star_code_6": {
+      "largest_flipping_separation_arcsec": 5.0,
+      "same_from_brute_force_grid": 4.9
+    },
+    "control_code_2": {
+      "largest_flipping_separation_arcsec": null,
+      "same_from_brute_force_grid": null
+    }
+  },
+  "real_fast_transients": {
+    "origin": "real",
+    "classified_extragalactic": 9,
+    "with_sdss_coverage": 7,
+    "rejected_by_sdss_step": [
+      "ZTF21aabxjqr",
+      "ZTF21aagwbjr"
+    ],
+    "rejected_only_because_of_galaxy_code": [
+      "ZTF21aagwbjr"
+    ]
+  },
+  "merger_positions": {
+    "origin": "real short gamma-ray burst offsets",
+    "bursts": 83,
+    "median_offset_kpc": 7.92,
+    "fraction_within_5_arcsec_of_galaxy_centre_at_mpc": {
+      "40": 0.07,
+      "100": 0.22,
+      "200": 0.36,
+      "300": 0.45
+    }
+  }
+}

@@ -8,6 +8,7 @@ from alert_blindspots.event import Event
 from alert_blindspots.origin import Origin
 from alert_blindspots.pinned_filter import PROJECT_ROOT
 
+EVENT_NAME = "simulated-AT2017gfo"
 PHOTOMETRY_PATH = PROJECT_ROOT / "data" / "at2017gfo_villar2017_gr.csv"
 RIGHT_ASCENSION = 197.450354
 DECLINATION = -23.381484
@@ -112,14 +113,13 @@ def build_alert(name, history):
 
 
 def assemble_kilonova(observations, history_delay_days=0.0):
-    name = "simulated-AT2017gfo"
     alerts = []
     for index in np.flatnonzero(observations["sends_alert"]):
         current = observations.iloc[[index]]
         earlier = observations.iloc[:index]
         arrived = earlier["jd"] <= current["jd"].iloc[0] - history_delay_days
-        alerts.append(build_alert(name, pd.concat([earlier[arrived], current])))
-    return Event(name, Origin.SIMULATED, tuple(alerts))
+        alerts.append(build_alert(EVENT_NAME, pd.concat([earlier[arrived], current])))
+    return Event(EVENT_NAME, Origin.SIMULATED, tuple(alerts))
 
 
 def simulate_kilonova(schedule, reference=ReferenceSource(), fainter_by=0.0):
