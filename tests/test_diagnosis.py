@@ -1,12 +1,12 @@
 import numpy as np
 import pytest
 from astropy.table import Table
-from requests.exceptions import ConnectionError
 from synthetic_alerts import make_synthetic_alert
 
 from alert_blindspots import diagnosis
 from alert_blindspots.diagnosis import diagnose
 from alert_blindspots.pinned_filter import ForbiddenSdss, UnexpectedSdssQuery
+from alert_blindspots.sdss_records import UnreachableSdss
 
 
 class SdssReturning:
@@ -15,11 +15,6 @@ class SdssReturning:
 
     def query_region(self, *args, **kwargs):
         return None if self.types is None else Table({"type": self.types})
-
-
-class UnreachableSdss:
-    def query_region(self, *args, **kwargs):
-        raise ConnectionError("SDSS is down")
 
 
 NOTHING_NEARBY = SdssReturning(None)

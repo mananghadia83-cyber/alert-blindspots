@@ -3,6 +3,7 @@ import inspect
 import subprocess
 import sys
 from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
 
 import pandas as pd
@@ -54,6 +55,7 @@ def verify_checkout():
         raise PinnedSourceError(f"The fink-filters checkout was modified:\n{modified}")
 
 
+@cache
 def load_filter_module():
     verify_checkout()
     if str(FINK_CHECKOUT) not in sys.path:

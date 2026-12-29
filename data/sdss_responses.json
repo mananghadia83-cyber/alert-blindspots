@@ -1,0 +1,60 @@
+{
+ "queried_with": "astroquery SDSS.query_region",
+ "fetched": "2026-12-29",
+ "responses": [
+  {
+   "label": "ZTF21aagwbjr alert 1496256161615015006",
+   "ra": 117.0805763,
+   "dec": 11.4094796,
+   "radius_arcsec": 5,
+   "types": [
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "label": "ZTF21aagwbjr alert 1496327991615015006",
+   "ra": 117.0805137,
+   "dec": 11.4095017,
+   "radius_arcsec": 5,
+   "types": [
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "label": "ZTF21aagwbjr alert 1498212661615015007",
+   "ra": 117.0804256,
+   "dec": 11.4095332,
+   "radius_arcsec": 5,
+   "types": [
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "label": "AT2017gfo",
+   "ra": 197.450354,
+   "dec": -23.381484,
+   "radius_arcsec": 5,
+   "types": []
+  },
+  {
+   "label": "spectroscopically confirmed SDSS galaxy",
+   "ra": 180.688545862669,
+   "dec": 28.8659917798905,
+   "radius_arcsec": 5,
+   "types": [
+    3,
+    3,
+    3
+   ]
+  }
+ ]
+}
