@@ -1,0 +1,499 @@
+{
+  "fink_filters_commit": "c49a4b57798eee0e8daa8f18921cc67ab0206b31",
+  "seed": 20261229,
+  "random_draws_per_event": 20,
+  "bad_weather_fraction": 0.288,
+  "chip_gap_fraction": 0.133,
+  "real_visit_histories": {
+    "origin": "real",
+    "objects": 213,
+    "object_nights": 2021,
+    "different_calendar_nights": 48,
+    "fraction_of_nights_with_one_band": 0.276,
+    "days_between_visited_nights": {
+      "median": 2.0,
+      "95th": 7.0,
+      "max": 11.0
+    },
+    "magnitudes_shallower_than_median": {
+      "25th_percentile": 0.73,
+      "5th_percentile": 1.97
+    }
+  },
+  "real_afterglow_pretending_sdss_is_unreachable": {
+    "origin": "real",
+    "one_night_removed": {
+      "trials": 2,
+      "missed": 2,
+      "why": {
+        "too_little_data": 2
+      },
+      "filter_reasons_for_usable_data": {}
+    },
+    "nights_lost_at_random": {
+      "trials": 20,
+      "missed": 9,
+      "why": {
+        "too_little_data": 9
+      },
+      "filter_reasons_for_usable_data": {}
+    },
+    "one_reading_removed": {
+      "trials": 3,
+      "missed": 2,
+      "why": {
+        "only_different_bands_available": 1,
+        "too_little_data": 1
+      },
+      "filter_reasons_for_usable_data": {}
+    },
+    "readings_lost_at_random": {
+      "trials": 20,
+      "missed": 6,
+      "why": {
+        "only_different_bands_available": 4,
+        "too_little_data": 2
+      },
+      "filter_reasons_for_usable_data": {}
+    },
+    "errors": {
+      "typical_depth": {
+        "error_multiplier": 1.0,
+        "trials": 20,
+        "missed": 0,
+        "why": {},
+        "filter_reasons_for_usable_data": {}
+      },
+      "25th_percentile": {
+        "error_multiplier": 1.96,
+        "trials": 20,
+        "missed": 1,
+        "why": {
+          "filter_rejected_usable_same_band_data": 1
+        },
+        "filter_reasons_for_usable_data": {
+          "fade_rate_0.3_mag_per_day_or_less": 1
+        }
+      },
+      "5th_percentile": {
+        "error_multiplier": 6.14,
+        "trials": 20,
+        "missed": 14,
+        "why": {
+          "filter_rejected_usable_same_band_data": 14
+        },
+        "filter_reasons_for_usable_data": {
+          "fade_rate_0.3_mag_per_day_or_less": 7,
+          "fewer_than_2_same_band_detections_brighter_than_mag_21": 7
+        }
+      }
+    },
+    "history_arrives_late": {
+      "8.5_minutes": {
+        "trials": 1,
+        "missed": 0
+      },
+      "12.6_minutes": {
+        "trials": 1,
+        "missed": 0
+      },
+      "1_hour": {
+        "trials": 1,
+        "missed": 0
+      },
+      "1_day": {
+        "trials": 1,
+        "missed": 0
+      },
+      "2_days": {
+        "trials": 1,
+        "missed": 1
+      }
+    }
+  },
+  "simulated_kilonova": {
+    "as_observed": {
+      "every_1_nights": {
+        "origin": "simulated",
+        "events": 20,
+        "caught_undamaged": 20,
+        "one_night_removed": {
+          "trials": 84,
+          "missed": 0,
+          "why": {},
+          "filter_reasons_for_usable_data": {}
+        },
+        "nights_lost_at_random": {
+          "trials": 400,
+          "missed": 26,
+          "why": {
+            "later_detection_too_faint_to_send_an_alert": 23,
+            "too_little_data": 3
+          },
+          "filter_reasons_for_usable_data": {}
+        },
+        "one_reading_removed": {
+          "trials": 192,
+          "missed": 0,
+          "why": {},
+          "filter_reasons_for_usable_data": {}
+        },
+        "readings_lost_at_random": {
+          "trials": 400,
+          "missed": 0,
+          "why": {},
+          "filter_reasons_for_usable_data": {}
+        },
+        "errors": {
+          "typical_depth": {
+            "error_multiplier": 1.0,
+            "trials": 400,
+            "missed": 0,
+            "why": {},
+            "filter_reasons_for_usable_data": {}
+          },
+          "25th_percentile": {
+            "error_multiplier": 1.96,
+            "trials": 400,
+            "missed": 0,
+            "why": {},
+            "filter_reasons_for_usable_data": {}
+          },
+          "5th_percentile": {
+            "error_multiplier": 6.14,
+            "trials": 400,
+            "missed": 0,
+            "why": {},
+            "filter_reasons_for_usable_data": {}
+          }
+        },
+        "history_arrives_late": {
+          "8.5_minutes": {
+            "trials": 20,
+            "missed": 0
+          },
+          "12.6_minutes": {
+            "trials": 20,
+            "missed": 0
+          },
+          "1_hour": {
+            "trials": 20,
+            "missed": 0
+          },
+          "1_day": {
+            "trials": 20,
+            "missed": 0
+          },
+          "2_days": {
+            "trials": 20,
+            "missed": 0
+          }
+        }
+      },
+      "every_2_nights": {
+        "origin": "simulated",
+        "events": 20,
+        "caught_undamaged": 20,
+        "one_night_removed": {
+          "trials": 42,
+          "missed": 36,
+          "why": {
+            "later_detection_too_faint_to_send_an_alert": 36
+          },
+          "filter_reasons_for_usable_data": {}
+        },
+        "nights_lost_at_random": {
+          "trials": 400,
+          "missed": 178,
+          "why": {
+            "later_detection_too_faint_to_send_an_alert": 90,
+            "too_little_data": 88
+          },
+          "filter_reasons_for_usable_data": {}
+        },
+        "one_reading_removed": {
+          "trials": 97,
+          "missed": 22,
+          "why": {
+            "later_detection_too_faint_to_send_an_alert": 11,
+            "only_different_bands_available": 11
+          },
+          "filter_reasons_for_usable_data": {}
+        },
+        "readings_lost_at_random": {
+          "trials": 400,
+          "missed": 71,
+          "why": {
+            "later_detection_too_faint_to_send_an_alert": 38,
+            "only_different_bands_available": 31,
+            "too_little_data": 2
+          },
+          "filter_reasons_for_usable_data": {}
+        },
+        "errors": {
+          "typical_depth": {
+            "error_multiplier": 1.0,
+            "trials": 400,
+            "missed": 0,
+            "why": {},
+            "filter_reasons_for_usable_data": {}
+          },
+          "25th_percentile": {
+            "error_multiplier": 1.96,
+            "trials": 400,
+            "missed": 2,
+            "why": {
+              "filter_rejected_usable_same_band_data": 2
+            },
+            "filter_reasons_for_usable_data": {
+              "fade_rate_0.3_mag_per_day_or_less": 2
+            }
+          },
+          "5th_percentile": {
+            "error_multiplier": 6.14,
+            "trials": 400,
+            "missed": 43,
+            "why": {
+              "filter_rejected_usable_same_band_data": 43
+            },
+            "filter_reasons_for_usable_data": {
+              "fade_rate_0.3_mag_per_day_or_less": 36,
+              "fewer_than_2_same_band_detections_brighter_than_mag_21": 8
+            }
+          }
+        },
+        "history_arrives_late": {
+          "8.5_minutes": {
+            "trials": 20,
+            "missed": 0
+          },
+          "12.6_minutes": {
+            "trials": 20,
+            "missed": 0
+          },
+          "1_hour": {
+            "trials": 20,
+            "missed": 0
+          },
+          "1_day": {
+            "trials": 20,
+            "missed": 0
+          },
+          "2_days": {
+            "trials": 20,
+            "missed": 0
+          }
+        }
+      },
+      "every_3_nights": {
+        "origin": "simulated",
+        "events": 20,
+        "caught_undamaged": 8,
+        "one_night_removed": {
+          "trials": 16,
+          "missed": 16,
+          "why": {
+            "later_detection_too_faint_to_send_an_alert": 2,
+            "too_little_data": 14
+          },
+          "filter_reasons_for_usable_data": {}
+        },
+        "nights_lost_at_random": {
+          "trials": 160,
+          "missed": 69,
+          "why": {
+            "later_detection_too_faint_to_send_an_alert": 6,
+            "too_little_data": 63
+          },
+          "filter_reasons_for_usable_data": {}
+        },
+        "one_reading_removed": {
+          "trials": 29,
+          "missed": 16,
+          "why": {
+            "later_detection_too_faint_to_send_an_alert": 4,
+            "only_different_bands_available": 8,
+            "too_little_data": 4
+          },
+          "filter_reasons_for_usable_data": {}
+        },
+        "readings_lost_at_random": {
+          "trials": 160,
+          "missed": 41,
+          "why": {
+            "later_detection_too_faint_to_send_an_alert": 8,
+            "only_different_bands_available": 18,
+            "too_little_data": 15
+          },
+          "filter_reasons_for_usable_data": {}
+        },
+        "errors": {
+          "typical_depth": {
+            "error_multiplier": 1.0,
+            "trials": 160,
+            "missed": 0,
+            "why": {},
+            "filter_reasons_for_usable_data": {}
+          },
+          "25th_percentile": {
+            "error_multiplier": 1.96,
+            "trials": 160,
+            "missed": 0,
+            "why": {},
+            "filter_reasons_for_usable_data": {}
+          },
+          "5th_percentile": {
+            "error_multiplier": 6.14,
+            "trials": 160,
+            "missed": 11,
+            "why": {
+              "filter_rejected_usable_same_band_data": 11
+            },
+            "filter_reasons_for_usable_data": {
+              "fade_rate_0.3_mag_per_day_or_less": 1,
+              "fewer_than_2_same_band_detections_brighter_than_mag_21": 10
+            }
+          }
+        },
+        "history_arrives_late": {
+          "8.5_minutes": {
+            "trials": 8,
+            "missed": 0
+          },
+          "12.6_minutes": {
+            "trials": 8,
+            "missed": 0
+          },
+          "1_hour": {
+            "trials": 8,
+            "missed": 0
+          },
+          "1_day": {
+            "trials": 8,
+            "missed": 0
+          },
+          "2_days": {
+            "trials": 8,
+            "missed": 0
+          }
+        }
+      }
+    },
+    "twice_as_far": {
+      "every_1_nights": {
+        "origin": "simulated",
+        "events": 20,
+        "caught_undamaged": 18,
+        "one_night_removed": {
+          "trials": 36,
+          "missed": 36,
+          "why": {
+            "later_detection_too_faint_to_send_an_alert": 30,
+            "too_little_data": 6
+          },
+          "filter_reasons_for_usable_data": {}
+        },
+        "nights_lost_at_random": {
+          "trials": 360,
+          "missed": 174,
+          "why": {
+            "later_detection_too_faint_to_send_an_alert": 77,
+            "too_little_data": 97
+          },
+          "filter_reasons_for_usable_data": {}
+        },
+        "one_reading_removed": {
+          "trials": 84,
+          "missed": 16,
+          "why": {
+            "later_detection_too_faint_to_send_an_alert": 5,
+            "only_different_bands_available": 8,
+            "too_little_data": 3
+          },
+          "filter_reasons_for_usable_data": {}
+        },
+        "readings_lost_at_random": {
+          "trials": 360,
+          "missed": 59,
+          "why": {
+            "later_detection_too_faint_to_send_an_alert": 25,
+            "only_different_bands_available": 27,
+            "too_little_data": 7
+          },
+          "filter_reasons_for_usable_data": {}
+        },
+        "errors": {
+          "typical_depth": {
+            "error_multiplier": 1.0,
+            "trials": 360,
+            "missed": 0,
+            "why": {},
+            "filter_reasons_for_usable_data": {}
+          },
+          "25th_percentile": {
+            "error_multiplier": 1.96,
+            "trials": 360,
+            "missed": 3,
+            "why": {
+              "filter_rejected_usable_same_band_data": 3
+            },
+            "filter_reasons_for_usable_data": {
+              "fade_rate_0.3_mag_per_day_or_less": 3
+            }
+          },
+          "5th_percentile": {
+            "error_multiplier": 6.14,
+            "trials": 360,
+            "missed": 77,
+            "why": {
+              "filter_rejected_usable_same_band_data": 77
+            },
+            "filter_reasons_for_usable_data": {
+              "fade_rate_0.3_mag_per_day_or_less": 57,
+              "fewer_than_2_same_band_detections_brighter_than_mag_21": 27
+            }
+          }
+        },
+        "history_arrives_late": {
+          "8.5_minutes": {
+            "trials": 18,
+            "missed": 0
+          },
+          "12.6_minutes": {
+            "trials": 18,
+            "missed": 0
+          },
+          "1_hour": {
+            "trials": 18,
+            "missed": 0
+          },
+          "1_day": {
+            "trials": 18,
+            "missed": 0
+          },
+          "2_days": {
+            "trials": 18,
+            "missed": 18
+          }
+        }
+      },
+      "every_2_nights": {
+        "origin": "simulated",
+        "events": 20,
+        "caught_undamaged": 0
+      },
+      "every_3_nights": {
+        "origin": "simulated",
+        "events": 20,
+        "caught_undamaged": 0
+      }
+    }
+  },
+  "sdss_random_sky": {
+    "origin": "real",
+    "random_positions": 400,
+    "with_galaxy_within_5_arcsec": 38,
+    "with_star_within_5_arcsec": 26,
+    "with_galaxy_but_no_star": 33
+  }
+}

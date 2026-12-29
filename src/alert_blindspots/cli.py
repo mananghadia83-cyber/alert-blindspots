@@ -1,20 +1,24 @@
 import argparse
 import json
+import logging
 import warnings
 
 from scipy.optimize import OptimizeWarning
 
 from alert_blindspots.baseline import summarise_baseline
+from alert_blindspots.damage_report import summarise_damage
 from alert_blindspots.known_events import summarise_known_events
 from alert_blindspots.pinned_filter import PROJECT_ROOT
 
 REPORTS = {
     "baseline": ("baseline.json", summarise_baseline),
     "known-events": ("known_events.json", summarise_known_events),
+    "damage": ("damage.json", summarise_damage),
 }
 
 
 def main():
+    logging.getLogger("Kilonova filter").setLevel(logging.ERROR)
     warnings.filterwarnings("ignore", category=OptimizeWarning)
     parser = argparse.ArgumentParser(prog="alert-blindspots")
     parser.add_argument("report", choices=list(REPORTS))
