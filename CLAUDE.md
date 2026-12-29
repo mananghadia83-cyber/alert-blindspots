@@ -3,7 +3,7 @@
 Goal: find the smallest realistic data problem that makes an astronomical alert filter miss an event it would otherwise catch. The owner is a CS undergrad new to astronomy who must be able to defend every result. Explain in plain English.
 
 ## Status
-Milestones 1 to 4 done. The owner approved refocusing milestone 4 on galaxies and neighbour light. Next: milestone 5 (report), once the owner says to start. See PROGRESS.md.
+All 5 milestones done. The report is docs/REPORT.md. See PROGRESS.md.
 
 ## Target
 `perform_classification` in `fink_filters/ztf/livestream/filter_rate_based_kn_candidates/filter.py`, at the commit in `FINK_FILTERS_COMMIT`. Do not start with `filter_kn_candidates`: its precomputed ML score would have to be recalculated after every change.
@@ -44,4 +44,4 @@ After each milestone, summarise in plain English and ask the owner 3 questions t
 CLAUDE.md (rules and status), PROGRESS.md (date, done, found, failed, next), docs/LEARN.md (new ideas with an example), README.md (only reproducible results).
 
 ## Commands
-`uv sync`, `./scripts/download_fink_filters.sh`, `uv run alert-blindspots baseline`, `uv run alert-blindspots known-events`, `uv run alert-blindspots damage`, `uv run alert-blindspots search`, `uv run pytest`. Spark tests need Java 17 through JAVA_HOME.
+`uv sync`, `./scripts/download_fink_filters.sh`, `uv run alert-blindspots baseline`, `uv run alert-blindspots known-events`, `uv run alert-blindspots damage`, `uv run alert-blindspots search`, `uv run alert-blindspots population`, `uv run alert-blindspots cases`, `uv run alert-blindspots figures`, `uv run pytest`. Spark tests need Java 17 through JAVA_HOME.

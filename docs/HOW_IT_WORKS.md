@@ -141,3 +141,25 @@ Fong et al. 2022 list 83 bursts with a distance from their galaxy's centre in kp
 - It only counts the centre. Large nearby galaxies can have several SDSS entries, and unrelated galaxies add to it, so the real rate could be higher.
 - It assumes the galaxy is in SDSS, which covers only part of the sky, so over the whole sky it is lower.
 - Some offsets are uncertain by several kpc.
+
+# Milestone 5: report
+
+## The simulated population
+We draw 4,000 events per schedule with a fixed seed. Distances are even in volume, so far events are much more common than near ones. The limits, 20 and 200 Mpc, are our choice: closer events are very rare, and the filter catches none past 140 Mpc. The share caught depends on that choice. The share of caught events that damage hides does not depend on the far limit.
+
+Start times are spread over one visit gap, beginning at the earliest measured light of AT2017gfo.
+
+## Damage
+Same sizes as milestone 3, but each night or reading is lost by chance, not always exactly one. Only caught events are damaged, so every miss is caused by the damage.
+
+"Together" applies weather, gaps and normal errors, then counts an event as missed if its galaxy is also within 5 arcsec.
+
+## Galaxy separation
+Each event gets a random offset from the 83 real bursts, turned into an angle at its distance. We do not draw a random viewing angle, because the published offsets are already as seen on the sky.
+
+## Before and after examples
+The code refuses an example unless the filter catches it before and misses it after. The larger-error example comes from trying random draws until one flips, which the report says.
+
+"Exact condition" is the failure of the alert that got furthest through the filter. Earlier alerts of the same event often fail for lack of data.
+
+The lines in the plots are the filter's own fit, read from its variables.

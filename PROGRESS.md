@@ -73,3 +73,19 @@
 - 7 real events are too few for a rate.
 
 **Next:** milestone 5, the report: before-and-after light curves, exact failed conditions, how often across many simulated events, limitations.
+
+## 2026-12-29: milestone 5, report
+**Done:** docs/REPORT.md, six before-and-after examples with the exact failed condition, 8,000 simulated events, eight figures.
+
+**Found:**
+- Weather hides 243 of 588 caught events with nightly visits, a listed galaxy 107, camera gaps 89, poor-night errors 13.
+- In no weather miss did the filter reject a usable pair of points.
+- Beside a magnitude 18 neighbour 71% are missed; at magnitude 20, 2 of 588.
+
+**Failed on the way:**
+- The first larger-errors example was already missed before damage. The code now refuses such examples.
+- At one start time, none of 1,000 random draws flipped the event, so another start time was used.
+
+**Not done:** false alarm rate, other kilonova models, a run on a real Mac, contact with Fink.
+
+**Next:** the owner decides whether to share it with Fink.

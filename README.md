@@ -4,7 +4,7 @@ Telescopes such as ZTF send out an "alert" whenever something in the sky changes
 
 The first target is the rate-based kilonova filter from [fink-filters](https://github.com/astrolabsoftware/fink-filters) (Apache 2.0). We run Fink's original code at commit `c49a4b57798eee0e8daa8f18921cc67ab0206b31` and never edit it.
 
-**Status:** milestones 1 to 4 of 5 are done. After a [go/no-go review](docs/GO_NO_GO.md), milestone 4 was refocused on events near galaxies.
+**Status:** all 5 milestones are done. Start with the **[report](docs/REPORT.md)**.
 
 ## Run it
 
@@ -35,10 +35,22 @@ uv run alert-blindspots search
 ```
 
 ```bash
+uv run alert-blindspots population
+```
+
+```bash
+uv run alert-blindspots cases
+```
+
+```bash
+uv run alert-blindspots figures
+```
+
+```bash
 uv run pytest
 ```
 
-The damage and search reports each take a minute or two, and so do the tests that repeat them.
+The damage, search and population reports each take a minute or two, and so do the tests that repeat them.
 
 Two tests use Spark and need Java 17. With another Java version they are skipped and pytest says so. On a Mac with Homebrew:
 
@@ -121,6 +133,21 @@ Controls that should not flip, and did not: a neighbour with SDSS code 2, a gala
 
 Full numbers: [results/search.json](results/search.json).
 
+### Milestone 5: how often
+
+8,000 **simulated** events, 20 to 200 Mpc away. The filter catches 588 of 4,000 with nightly visits and 121 of 4,000 with visits every two nights. We then damaged the caught ones:
+
+| Problem | Every night: missed | Every two nights: missed |
+|---|---|---|
+| Nights lost to weather | 243 of 588 | 50 of 121 |
+| Galaxy within 5 arcsec, if listed | 107 of 588 | 14 of 121 |
+| Readings lost in camera gaps | 89 of 588 | 22 of 121 |
+| Errors of a poor night | 13 of 588 | 0 of 121 |
+
+![A real afterglow, caught only when SDSS is unreachable](docs/figures/real_afterglow_near_galaxy.png)
+
+More light curves, failed conditions and limitations: [docs/REPORT.md](docs/REPORT.md). Numbers: [results/population.json](results/population.json), [results/cases.json](results/cases.json).
+
 ## Data sources
 
 - AT2017gfo: Table 3 of Villar et al. 2017, ApJL 851, L21 ([arXiv:1710.11576](https://arxiv.org/abs/1710.11576)). The authors ask users to cite the original papers too; each row names its source.
@@ -134,6 +161,7 @@ The small saved copies are in `data/`. The `scripts/fetch_*.py` files fetch them
 
 ## Read more
 
+- [docs/REPORT.md](docs/REPORT.md): the final report
 - [docs/LEARN.md](docs/LEARN.md): the astronomy and code ideas in plain language
 - [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md): design choices and why
 - [PROGRESS.md](PROGRESS.md): log of what was done, found and failed

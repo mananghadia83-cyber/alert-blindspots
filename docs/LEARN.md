@@ -107,3 +107,17 @@ A flash of gamma rays lasting under about two seconds, usually from merging neut
 
 ## Small samples
 1 of 7 is 14%, but one more or fewer event would change it a lot. We report the count, not a rate.
+
+# Milestone 5
+
+## Even in volume
+Space grows fast with distance. Example: going from 100 to 200 Mpc doubles the distance but gives 8 times the volume, so about 8 times the events. Most kilonovae are therefore far and faint.
+
+## Conditional numbers
+"107 of 588 are missed" is about events that were caught before, and only if the galaxy is listed. Drop either condition and the sentence is wrong. Always say "of what" and "if what".
+
+## Sampling range
+If we drew new random events, the result would move a little. For 107 of 588 (18%), the 95% range is about 15% to 22%. It does not include wrong assumptions, which could matter more.
+
+## Selection effect
+We chose examples because they flip. They show how a miss happens, not how often. The population shows how often.
