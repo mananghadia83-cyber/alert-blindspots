@@ -1,16 +1,26 @@
 import argparse
 import json
+import warnings
+
+from scipy.optimize import OptimizeWarning
 
 from alert_blindspots.baseline import summarise_baseline
+from alert_blindspots.known_events import summarise_known_events
 from alert_blindspots.pinned_filter import PROJECT_ROOT
+
+REPORTS = {
+    "baseline": ("baseline.json", summarise_baseline),
+    "known-events": ("known_events.json", summarise_known_events),
+}
 
 
 def main():
+    warnings.filterwarnings("ignore", category=OptimizeWarning)
     parser = argparse.ArgumentParser(prog="alert-blindspots")
-    parser.add_argument("command", choices=["baseline"])
-    parser.parse_args()
-    text = json.dumps(summarise_baseline(), indent=2) + "\n"
-    (PROJECT_ROOT / "results" / "baseline.json").write_text(text)
+    parser.add_argument("report", choices=list(REPORTS))
+    file_name, summarise = REPORTS[parser.parse_args().report]
+    text = json.dumps(summarise(), indent=2) + "\n"
+    (PROJECT_ROOT / "results" / file_name).write_text(text)
     print(text, end="")
 
 
