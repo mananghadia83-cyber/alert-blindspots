@@ -1,0 +1,78 @@
+{
+  "fink_filters_commit": "c49a4b57798eee0e8daa8f18921cc67ab0206b31",
+  "data": "datatest/regular",
+  "origin_counts": {
+    "real": 329
+  },
+  "alerts": 329,
+  "objects": 213,
+  "passed": 0,
+  "alerts_failing_each_condition": {
+    "first_detection_5_or_more_days_ago": 315,
+    "20_or_more_prior_detections": 295,
+    "catalogue_match_not_allowed": 291,
+    "dimmer_than_reference": 171,
+    "near_galactic_plane": 114,
+    "real_bogus_score_too_low": 36,
+    "fewer_than_2_same_band_detections": 5,
+    "near_known_asteroid": 3,
+    "not_star_shaped": 1,
+    "same_band_time_span_0.5_days_or_less": 1
+  },
+  "alerts_failing_only_this_condition": {
+    "first_detection_5_or_more_days_ago": 7,
+    "fewer_than_2_same_band_detections": 5,
+    "near_known_asteroid": 3,
+    "near_galactic_plane": 3,
+    "real_bogus_score_too_low": 2,
+    "same_band_time_span_0.5_days_or_less": 1
+  },
+  "alerts_left_after_each_basic_cut_in_order": {
+    "real_bogus_score_too_low": 293,
+    "not_star_shaped": 292,
+    "first_detection_5_or_more_days_ago": 12,
+    "20_or_more_prior_detections": 12,
+    "catalogue_match_not_allowed": 12,
+    "dimmer_than_reference": 12,
+    "near_known_asteroid": 9,
+    "near_galactic_plane": 6
+  },
+  "alerts_reaching_the_light_curve_check": [
+    {
+      "origin": "real",
+      "objectId": "ZTF21acqeepb",
+      "candid": 1786198313215015016,
+      "failed_because": "fewer_than_2_same_band_detections"
+    },
+    {
+      "origin": "real",
+      "objectId": "ZTF21acqersq",
+      "candid": 1786234381015015022,
+      "failed_because": "fewer_than_2_same_band_detections"
+    },
+    {
+      "origin": "real",
+      "objectId": "ZTF25aauurnj",
+      "candid": 3086208464615015024,
+      "failed_because": "fewer_than_2_same_band_detections"
+    },
+    {
+      "origin": "real",
+      "objectId": "ZTF25aauurnj",
+      "candid": 3086305354615015012,
+      "failed_because": "fewer_than_2_same_band_detections"
+    },
+    {
+      "origin": "real",
+      "objectId": "ZTF25aauurnj",
+      "candid": 3086305833515015009,
+      "failed_because": "same_band_time_span_0.5_days_or_less"
+    },
+    {
+      "origin": "real",
+      "objectId": "ZTF21acqersm",
+      "candid": 1786234381015015009,
+      "failed_because": "fewer_than_2_same_band_detections"
+    }
+  ]
+}
