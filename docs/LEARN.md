@@ -1,0 +1,37 @@
+# Learn
+
+## Alert
+A message saying "something changed here". It holds the newest measurement and about a month of history. Example: the 329 real alerts in the test data come from 213 objects, because one object can send many alerts.
+
+## Magnitude
+Brightness on a backwards scale: **bigger means fainter**. One magnitude is about 2.5 times in brightness. Example: going from 18 to 19 means fading.
+
+## Fade rate
+How many magnitudes are lost per day. The filter fits a straight line through same-band points and needs a slope above 0.3. Example: 18.0 on Monday and 18.8 on Tuesday is 0.8 per day. That passes, if the background is faint.
+
+## Band
+A colour filter in front of the camera. ZTF mostly uses green (g, code 1) and red (r, code 2). Objects have different brightness in each colour, so the filter only compares like with like. Example: one g point and one r point count as fewer than two same-band detections.
+
+## Kilonova
+The glow after two neutron stars, or a neutron star and a black hole, collide. It fades within days, which is why the filter wants young, fast-fading events. Passing the filter only makes something a candidate.
+
+## Difference image
+Today's image minus an older reference image. What remains is the change. `isdiffpos` is `t` if the source is brighter than in the reference. 171 test alerts are dimmer, so they fail.
+
+## drb
+A machine-learning score from 0 to 1 for "is this a real source or a camera glitch?". The filter needs more than 0.9.
+
+## classtar
+A score for how point-like the source looks. A distant explosion looks like a point, so the filter needs more than 0.4.
+
+## jdstarthist and ndethist
+`jdstarthist` is the time of the first known detection. `ndethist` is how many detections there have been. Times are Julian dates, which simply count days. Example: first seen at day 100 and now day 105 is 5 days, which is too old. If we later delete the first detection, we must update both.
+
+## Galactic plane
+The crowded band of the Milky Way. Many flaring stars live there and look like fast events, so the filter ignores 10 degrees either side.
+
+## Why "0 pass" is a weak test
+A broken filter that always says no would also give 0. That is why we also need events that should pass (a positive control).
+
+## Pinning
+Fixing the exact version of code and libraries, so the same command gives the same answer later. Example: `FINK_FILTERS_COMMIT` and `uv.lock`.
