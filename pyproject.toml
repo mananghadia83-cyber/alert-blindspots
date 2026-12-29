@@ -1,0 +1,41 @@
+[project]
+name = "alert-blindspots"
+version = "0.1.0"
+description = "Finds the smallest realistic data problem that makes an astronomical alert filter miss an event"
+readme = "README.md"
+requires-python = "==3.11.*"
+dependencies = [
+    "astropy==6.1.7",
+    "astroquery==0.4.10",
+    "fink-utils==0.82.0",
+    "numpy==1.26.4",
+    "pandas==2.2.3",
+    "pyarrow==17.0.0",
+    "pyspark==3.5.6",
+    "requests==2.32.3",
+    "scipy==1.13.1",
+    "setuptools==75.8.0",
+]
+
+[dependency-groups]
+dev = ["pytest==8.3.5"]
+
+[project.scripts]
+alert-blindspots = "alert_blindspots.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/alert_blindspots"]
+
+[tool.uv]
+environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["spark: needs Java 17 and runs Fink's own Spark test"]
