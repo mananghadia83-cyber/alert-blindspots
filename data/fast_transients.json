@@ -1,0 +1,122 @@
+{
+ "origin": "real",
+ "source": "Table 2 of Andreoni et al. 2021, ApJ 918 63, arXiv:2104.06352",
+ "sdss_radius_arcsec": 5,
+ "fetched": "2026-12-29",
+ "transients": [
+  {
+   "name": "ZTF20aajnksq",
+   "classification": "Afterglow",
+   "ra": 191.770292,
+   "dec": 45.200625,
+   "types": [],
+   "sdss_objects_within_1_arcmin": 20
+  },
+  {
+   "name": "ZTF20abbiixp",
+   "classification": "Afterglow",
+   "ra": 213.043083,
+   "dec": 60.905281,
+   "types": [],
+   "sdss_objects_within_1_arcmin": 87
+  },
+  {
+   "name": "ZTF20abwysqy",
+   "classification": "Afterglow",
+   "ra": 6.785625,
+   "dec": 34.027322,
+   "types": [],
+   "sdss_objects_within_1_arcmin": 66
+  },
+  {
+   "name": "ZTF20abtxwfx",
+   "classification": "Afterglow",
+   "ra": 250.338458,
+   "dec": 57.139075,
+   "types": [],
+   "sdss_objects_within_1_arcmin": 0
+  },
+  {
+   "name": "ZTF20acgigfo",
+   "classification": "Nova",
+   "ra": 10.129583,
+   "dec": 40.598306,
+   "types": [],
+   "sdss_objects_within_1_arcmin": 11
+  },
+  {
+   "name": "ZTF20acstbfh",
+   "classification": "Nova",
+   "ra": 10.08225,
+   "dec": 40.826617,
+   "types": [],
+   "sdss_objects_within_1_arcmin": 0
+  },
+  {
+   "name": "ZTF20acozryr",
+   "classification": "Afterglow",
+   "ra": 42.184708,
+   "dec": 12.137267,
+   "types": [],
+   "sdss_objects_within_1_arcmin": 0
+  },
+  {
+   "name": "ZTF21aaarlbp",
+   "classification": "Nova",
+   "ra": 23.341625,
+   "dec": 30.550353,
+   "types": [],
+   "sdss_objects_within_1_arcmin": 0
+  },
+  {
+   "name": "ZTF21aabxjqr",
+   "classification": "Shock cooling",
+   "ra": 146.195,
+   "dec": 51.687336,
+   "types": [
+    3,
+    6
+   ],
+   "sdss_objects_within_1_arcmin": 110
+  },
+  {
+   "name": "ZTF21aaeyldq",
+   "classification": "Afterglow",
+   "ra": 123.813917,
+   "dec": -5.867008,
+   "types": [],
+   "sdss_objects_within_1_arcmin": 120
+  },
+  {
+   "name": "ZTF21aagwbjr",
+   "classification": "Afterglow",
+   "ra": 117.080417,
+   "dec": 11.409533,
+   "types": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "sdss_objects_within_1_arcmin": 212
+  },
+  {
+   "name": "ZTF21aahifke",
+   "classification": "Unknown",
+   "ra": 43.61475,
+   "dec": 36.532428,
+   "types": [],
+   "sdss_objects_within_1_arcmin": 46
+  },
+  {
+   "name": "ZTF21aapkbav",
+   "classification": "SN II",
+   "ra": 217.030542,
+   "dec": 33.49705,
+   "types": [
+    0
+   ],
+   "sdss_objects_within_1_arcmin": 35
+  }
+ ]
+}
