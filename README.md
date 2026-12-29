@@ -4,7 +4,7 @@ Telescopes such as ZTF send out an "alert" whenever something in the sky changes
 
 The first target is the rate-based kilonova filter from [fink-filters](https://github.com/astrolabsoftware/fink-filters) (Apache 2.0). We run Fink's original code at commit `c49a4b57798eee0e8daa8f18921cc67ab0206b31` and never edit it.
 
-**Status:** milestones 1 and 2 of 5 are done (baseline, known events). No damage has been tested yet.
+**Status:** milestones 1 to 3 of 5 are done. Paused for a [go/no-go decision](docs/GO_NO_GO.md).
 
 ## Run it
 
@@ -24,6 +24,10 @@ uv run alert-blindspots baseline
 
 ```bash
 uv run alert-blindspots known-events
+```
+
+```bash
+uv run alert-blindspots damage
 ```
 
 ```bash
@@ -70,11 +74,32 @@ Because nothing passes, this data cannot show that the filter works on a real ev
 
 Full numbers: [results/known_events.json](results/known_events.json). Limits of the simulation: [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
 
+### Milestone 3: damage, one type at a time
+
+Simulated kilonova events, all start times and schedules that were caught before damage:
+
+| Damage | Missed |
+|---|---|
+| One night removed | 88 of 178 |
+| One reading removed | 54 of 402 |
+| History arriving up to 1 day late | 0 of 264 |
+| Errors about 2 times larger | 5 of 1,320 |
+| Errors about 6 times larger (extreme) | 131 of 1,320 |
+
+These totals depend on the mix of schedules we chose, so they are not real-world rates.
+
+When a night is lost, the filter is not at fault: in every miss the remaining data was missing or too faint to send an alert. When a single reading is lost, half of the misses (27 of 54) still had two alerts more than 0.5 day apart, but in different bands.
+
+**The galaxy problem is not rare.** Of 400 random positions in the SDSS area, 38 (9.5%) have a listed galaxy within 5 arcsec, which is enough for the filter to reject an event there.
+
+Full numbers: [results/damage.json](results/damage.json). What we make of them: [docs/GO_NO_GO.md](docs/GO_NO_GO.md).
+
 ## Data sources
 
 - AT2017gfo: Table 3 of Villar et al. 2017, ApJL 851, L21 ([arXiv:1710.11576](https://arxiv.org/abs/1710.11576)). The authors ask users to cite the original papers too; each row names its source.
 - ZTF21aagwbjr alerts: Fink API. Its classification: Andreoni et al. 2021, ApJ 918, 63 ([arXiv:2104.06352](https://arxiv.org/abs/2104.06352)).
-- ZTF depth: Bellm et al. 2019 ([arXiv:1902.01932](https://arxiv.org/abs/1902.01932)).
+- ZTF depth and camera gaps: Bellm et al. 2019 ([arXiv:1902.01932](https://arxiv.org/abs/1902.01932)).
+- Good-weather nights and alert delays: Masci et al. 2019 ([arXiv:1902.01872](https://arxiv.org/abs/1902.01872)).
 - Nearby objects: SDSS DR17.
 
 The small saved copies are in `data/`. `uv run python scripts/fetch_known_event_data.py` fetches them again; it needs `pdftotext` (on a Mac: `brew install poppler`).

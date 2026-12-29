@@ -75,3 +75,35 @@ By the second visit the simulated kilonova is often too faint for ZTF. That is a
 
 ## Hidden warning
 Fitting a line through two points gives no uncertainty, so SciPy warns each time. The filter never uses that uncertainty to decide. The command line hides this one warning.
+
+# Milestone 3: damage
+
+## Which events are damaged
+Only events caught before damage, since a missed event cannot flip. Simulated ones use 20 start times at one, two and three nights between visits. "Twice as far" makes everything 1.5 magnitudes fainter, because AT2017gfo was unusually close. That ignores small redshift effects.
+
+## Keeping fields consistent
+- **Simulated:** alerts are rebuilt from the remaining observations, so `jdstarthist`, `ndethist` and the history all follow.
+- **Real:** `ndethist` drops by one for each removed public detection that came earlier. `jdstarthist` stays, because it points to an earlier detection that is not public and that we did not remove.
+- Removing a night also removes that night's non-detections and alerts.
+
+## Sizes
+- **Weather:** Masci et al. 2019 assume 260 good nights a year, so 1 - 260/365 = 28.8% are lost. We drop nights independently. Real bad weather comes in runs.
+- **Single readings:** Bellm et al. 2019 give a fill factor of 86.7%, so 13.3% falls in gaps. As a check, 27.6% of visited nights in Fink's real test histories have only one band, for any reason including planning.
+- **Late alerts:** Masci et al. 2019 give 8.5 minutes median and 12.6 at the 95th percentile. A late alert has the same content, and the filter never reads the clock, so pure delay changes nothing. We test the harsher case where recent history has not arrived. The sizes from 1 hour up are stress tests without a source.
+- **Errors:** compared with the median, the 25th and 5th percentile depths in the real test histories are 0.73 and 1.97 magnitudes shallower. That makes errors 1.96 and 6.14 times larger. We add random shifts of that size and enlarge the stated errors.
+
+Error tests keep the same detections, to change one thing at a time. In reality a much shallower night would lose the faint ones. The first error test (multiplier 1) adds normal noise.
+
+The real histories cover 213 objects but only 48 different nights, and only objects that sent alerts, so they are a rough guide.
+
+## Explaining a miss
+We look at what was left, in this order:
+1. A same-band pair over 0.5 day apart whose later point sent an alert: the filter had usable data and rejected it.
+2. Such a pair, but only across bands.
+3. A later detection too faint to send an alert, so the filter never ran on it.
+4. Otherwise, too little data.
+
+## SDSS random sky
+400 random positions, seed 0, right ascension 130 to 230 and declination 5 to 55, which lies in the main SDSS area. One SQL query covers 40 positions, with pauses, because SDSS blocks rapid requests. For ZTF21aagwbjr this query and the filter's own call both returned four entries of type 3.
+
+SDSS's refusal arrived as an error the filter catches and treats as "nothing nearby". So the filter could skip its star check if it asked too fast. We have not seen that happen in Fink's live system.

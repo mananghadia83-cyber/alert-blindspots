@@ -39,3 +39,18 @@
 - How often the SDSS step rejects real events is not measured.
 
 **Next:** milestone 3, one type of damage at a time, starting with whole nights. Each needs a source for its size. The real ZTF21aagwbjr history contains a 16-day gap in visits, a useful precedent. Because SDSS rejects the real event, its damage tests must use the "SDSS unreachable" condition and say so.
+
+## 2026-12-29: milestone 3, damage
+**Done:** removed whole nights, removed single readings, delayed the history, enlarged errors. Sizes come from ZTF papers and Fink's real test histories. Sampled SDSS at 400 random positions.
+
+**Found:**
+- Lost nights cause many misses (88 of 178), but the filter never rejected usable data in those cases.
+- One lost reading: 54 of 402 missed. In 27, only different bands were left.
+- Realistic delays never cause a miss. Errors twice as large rarely do (5 of 1,320).
+- 38 of 400 random positions (9.5%) have an SDSS galaxy within 5 arcsec, enough for a rejection.
+
+**Failed or corrected:**
+- The first version of the miss explanations blamed the filter when the later point was too faint to send an alert. Fixed before reporting.
+- Parallel SDSS requests were blocked. Replaced by slower combined queries.
+
+**Next:** STOP. The owner decides on docs/GO_NO_GO.md before milestone 4.

@@ -61,3 +61,26 @@ A large catalogue of stars and galaxies. The filter uses it to reject events sit
 
 ## Control
 A comparison that differs in one way only. Example: the same synthetic event passes on empty sky and fails on a galaxy, so the position is what made the difference.
+
+# Milestone 3
+
+## Damage and flips
+We take an event the filter catches, spoil the data in one realistic way, and check again. If caught becomes missed, that is a flip.
+
+## Missing data versus a blind spot
+If the only useful night was cloudy, no filter could succeed. That is not a blind spot. A blind spot is when enough information remains and the filter still says no. Example: of 54 misses after losing one reading, 27 still had two alerts over 0.5 day apart, but in different bands.
+
+## Alert threshold
+ZTF only sends an alert at 5 sigma. A 3 to 5 sigma detection can appear in a later alert's history but does not trigger the filter by itself. Example: a kilonova's second green point is often this faint, so the filter is never run on it.
+
+## Chip gaps
+The camera is a mosaic of detectors with gaps between them. An object landing in a gap is not measured in that image.
+
+## Latency
+The delay between taking the picture and sending the alert, usually about 8.5 minutes. The filter compares observation times, not arrival times, so this delay does not matter.
+
+## Random seed
+A starting number that makes "random" choices repeat exactly. Example: anyone running our code gets the same 1,320 error trials.
+
+## Fail-open
+When a check breaks, a system can say yes or no by default. The filter says yes if SDSS is down. That avoids losing events but lets stars through.
