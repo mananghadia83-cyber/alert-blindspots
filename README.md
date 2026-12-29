@@ -8,6 +8,8 @@ It tests one filter: `filter_rate_based_kn_candidates` from [Fink](https://githu
 
 > **Status:** independent student project. The findings below are possible blind spots, not confirmed bugs. Fink has not reviewed them.
 
+**[Read the full report](docs/REPORT.md)** for before-and-after light curves and the exact condition that failed in each example.
+
 ## Main findings
 
 ### 1. The filter may be rejecting galaxies by mistake
@@ -75,7 +77,7 @@ Across 66 caught simulated events:
 ## Limitations
 
 - Every simulated event copies one kilonova, AT2017gfo. Others may look different.
-- Galaxy results assume SDSS lists every host galaxy, so they are upper estimates.
+- Galaxy results assume SDSS lists every host galaxy, which pushes the number up. They count only the host's centre, not other listed objects nearby, which pushes it down. The real number could be lower or higher.
 - The real-world evidence is small: 1 event of 7.
 - Visit schedules are regular, and nights are lost independently of each other. Real weather comes in runs.
 - False alarms were not measured, so these results do not show that the filter's rules should change.
